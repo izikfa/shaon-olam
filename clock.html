@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>שעון בריאת העולם</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: radial-gradient(ellipse at 50% 30%, #0e1f4a 0%, #060d20 60%, #020810 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Heebo', sans-serif;
+  overflow: hidden;
+  gap: 28px;
+}
+
+/* Stars background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 15% 20%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 80% 15%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 75%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 35% 60%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 50%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 10% 80%, rgba(255,255,255,0.35) 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 40%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 45%, rgba(255,255,255,0.35) 0%, transparent 100%),
+    radial-gradient(1px 1px at 45% 85%, rgba(255,255,255,0.3) 0%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.title {
+  font-size: 1.15rem;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  color: rgba(201,168,76,0.8);
+  text-align: center;
+  text-transform: uppercase;
+  z-index: 1;
+}
+
+.clock-wrapper {
+  position: relative;
+  width: 480px;
+  height: 480px;
+  z-index: 1;
+  filter: drop-shadow(0 0 40px rgba(201,168,76,0.2)) drop-shadow(0 8px 32px rgba(0,0,0,0.8));
+}
+
+canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+}
+
+/* Inner complication overlay */
+.complication {
+  position: absolute;
+  left: 50%;
+  top: 66%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+  z-index: 10;
+  width: 292px;
+}
+
+.comp-frame {
+  background: linear-gradient(160deg, rgba(8,14,32,0.92) 0%, rgba(4,8,20,0.96) 100%);
+  border: 1px solid rgba(201,168,76,0.45);
+  border-radius: 8px;
+  padding: 8px 14px 10px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.05),
+    0 0 20px rgba(0,0,0,0.6),
+    0 0 12px rgba(201,168,76,0.1);
+}
+
+.comp-frame::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 6px;
+  border: 1px solid rgba(201,168,76,0.12);
+  pointer-events: none;
+}
+
+.comp-label {
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: rgba(180,148,60,0.7);
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  white-space: nowrap;
+}
+
+/* Rolling digit counter */
+.digits-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  direction: ltr;
+  gap: 0;
+  height: 30px;
+}
+
+.digit-slot {
+  width: 14px;
+  height: 30px;
+  overflow: hidden;
+  position: relative;
+}
+
+.digit-slot::before,
+.digit-slot::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  height: 6px;
+  z-index: 2;
+  pointer-events: none;
+}
+.digit-slot::before {
+  top: 0;
+  background: linear-gradient(to bottom, rgba(6,11,26,0.95), transparent);
+}
+.digit-slot::after {
+  bottom: 0;
+  background: linear-gradient(to top, rgba(6,11,26,0.95), transparent);
+}
+
+.digit-wheel {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.digit-wheel span {
+  height: 30px;
+  line-height: 30px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #f2df88;
+  text-align: center;
+  display: block;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 10px rgba(242,223,136,0.6);
+}
+
+.digit-slot.sec .digit-wheel span {
+  color: #ff9a6c;
+  text-shadow: 0 0 10px rgba(255,154,108,0.7);
+}
+
+.digit-slot.min .digit-wheel span {
+  color: #a8d8f0;
+  text-shadow: 0 0 10px rgba(168,216,240,0.6);
+}
+
+.d-sep {
+  color: rgba(201,168,76,0.55);
+  font-size: 1.1rem;
+  font-weight: 400;
+  line-height: 30px;
+  padding: 0 1px;
+  height: 30px;
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 2px;
+}
+
+.comp-sub {
+  font-size: 0.5rem;
+  letter-spacing: 0.12em;
+  color: rgba(140,110,50,0.65);
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+/* Digital time below clock */
+.digital-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 1;
+}
+
+.digital-time {
+  font-size: 1.4rem;
+  color: rgba(180,200,240,0.75);
+  letter-spacing: 0.18em;
+  font-weight: 300;
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 20px rgba(120,160,220,0.3);
+}
+
+.tz-badge {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: rgba(201,168,76,0.5);
+  background: rgba(201,168,76,0.08);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 4px;
+  padding: 3px 7px;
+  text-transform: uppercase;
+}
+</style>
+</head>
+<body>
+
+<div class="title">שעון ישראל · בריאת העולם</div>
+
+<div class="clock-wrapper">
+  <canvas id="clock" width="480" height="480"></canvas>
+
+  <div class="complication">
+    <div class="comp-frame">
+      <div class="comp-label">זמן מאז בריאת העולם · שעות : דקות : שניות</div>
+      <div class="digits-row" id="digitsRow"></div>
+      <div class="comp-sub">= 5,786 שנים · שנת ה׳תשפ״ו</div>
+    </div>
+  </div>
+</div>
+
+<div class="digital-row">
+  <span class="tz-badge">IDT UTC+3</span>
+  <span class="digital-time" id="digitalTime">--:--:--</span>
+</div>
+
+<script>
+const BASE_HOURS = 50_685_360;
+const REF_MS = Date.UTC(2026, 3, 26, 21, 0, 0); // 27/04/2026 00:00 IDT
+
+function getIsraelTime() {
+  const utcMs = Date.now() + new Date().getTimezoneOffset() * 60000;
+  return new Date(utcMs + 3 * 3600000);
+}
+
+function getTimeSinceCreation() {
+  const totalMs  = BASE_HOURS * 3_600_000 + (Date.now() - REF_MS);
+  const totalSec = Math.floor(totalMs / 1000);
+  return {
+    h: Math.floor(totalSec / 3600),
+    m: Math.floor((totalSec % 3600) / 60),
+    s: totalSec % 60
+  };
+}
+
+// ── Rolling digit counter ──────────────────────────────────────────────────
+
+const DIGIT_H = 30;
+const digitsRow = document.getElementById('digitsRow');
+let wheelEls = [];
+let lastFormatted = '';
+
+// colorClass: '' = hours (gold), 'min' = minutes (blue), 'sec' = seconds (orange)
+function buildCounter(formatted, colorMap) {
+  digitsRow.innerHTML = '';
+  wheelEls = [];
+  let wi = 0;
+  for (const ch of formatted) {
+    if (ch === ',' || ch === ':') {
+      const sep = document.createElement('span');
+      sep.className = 'd-sep';
+      sep.textContent = ch;
+      digitsRow.appendChild(sep);
+    } else {
+      const slot = document.createElement('div');
+      slot.className = 'digit-slot' + (colorMap[wi] ? ' ' + colorMap[wi] : '');
+      const wheel = document.createElement('div');
+      wheel.className = 'digit-wheel';
+      for (let d = 0; d <= 9; d++) {
+        const s = document.createElement('span');
+        s.textContent = d;
+        wheel.appendChild(s);
+      }
+      slot.appendChild(wheel);
+      digitsRow.appendChild(slot);
+      const idx = parseInt(ch, 10);
+      wheel.style.transform = `translateY(-${idx * DIGIT_H}px)`;
+      wheel.style.transition = 'none';
+      wheelEls.push({ wheel, pos: idx });
+      wi++;
+    }
+  }
+  lastFormatted = formatted;
+}
+
+function updateCounter(formatted) {
+  if (!wheelEls.length || formatted.length !== lastFormatted.length) {
+    return; // rebuild via buildCounter externally
+  }
+  let wi = 0;
+  for (let i = 0; i < formatted.length; i++) {
+    const ch = formatted[i];
+    if (ch === ',' || ch === ':') continue;
+    const newDigit = parseInt(ch, 10);
+    const entry = wheelEls[wi++];
+    if (entry.pos !== newDigit) {
+      entry.pos = newDigit;
+      entry.wheel.style.transition = 'transform 0.55s cubic-bezier(0.22, 0.8, 0.36, 1)';
+      entry.wheel.style.transform = `translateY(-${newDigit * DIGIT_H}px)`;
+    }
+  }
+  lastFormatted = formatted;
+}
+
+function makeFormat(tc) {
+  const pad = n => String(n).padStart(2, '0');
+  return `${tc.h.toLocaleString('en-US')}:${pad(tc.m)}:${pad(tc.s)}`;
+}
+
+function makeColorMap(formatted) {
+  // Returns array indexed by digit-slot position → class name
+  // Find the two `:` separators; digits after 1st `:` are 'min', after 2nd are 'sec'
+  const map = [];
+  let colons = 0, wi = 0;
+  for (const ch of formatted) {
+    if (ch === ':') { colons++; continue; }
+    if (ch === ',') continue;
+    map[wi++] = colons === 1 ? 'min' : colons === 2 ? 'sec' : '';
+  }
+  return map;
+}
+
+// ── Canvas clock ──────────────────────────────────────────────────────────
+
+const canvas = document.getElementById('clock');
+const ctx = canvas.getContext('2d');
+const W = canvas.width, H = canvas.height;
+const cx = W / 2, cy = H / 2;
+const R = cx - 12;
+
+function drawClock() {
+  const t = getIsraelTime();
+  const hFull = t.getHours();
+  const h = hFull % 12;
+  const m = t.getMinutes();
+  const s = t.getSeconds();
+
+  ctx.clearRect(0, 0, W, H);
+
+  // ── Bezel outer glow
+  const glow = ctx.createRadialGradient(cx, cy, R * 0.7, cx, cy, R + 12);
+  glow.addColorStop(0, 'rgba(201,168,76,0)');
+  glow.addColorStop(1, 'rgba(201,168,76,0.12)');
+  ctx.beginPath();
+  ctx.arc(cx, cy, R + 12, 0, Math.PI * 2);
+  ctx.fillStyle = glow;
+  ctx.fill();
+
+  // ── Bezel rings
+  // Outer bezel
+  const bezelGrad = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
+  bezelGrad.addColorStop(0,   '#d4af4f');
+  bezelGrad.addColorStop(0.3, '#f5e070');
+  bezelGrad.addColorStop(0.6, '#a87d2a');
+  bezelGrad.addColorStop(1,   '#c9a84c');
+  ctx.beginPath();
+  ctx.arc(cx, cy, R + 4, 0, Math.PI * 2);
+  ctx.lineWidth = 10;
+  ctx.strokeStyle = bezelGrad;
+  ctx.stroke();
+
+  // Second bezel ring (brushed)
+  ctx.beginPath();
+  ctx.arc(cx, cy, R - 2, 0, Math.PI * 2);
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = 'rgba(201,168,76,0.35)';
+  ctx.stroke();
+
+  // ── Face gradient
+  const face = ctx.createRadialGradient(cx - R * 0.25, cy - R * 0.25, R * 0.02, cx, cy, R);
+  face.addColorStop(0,   '#1a2a56');
+  face.addColorStop(0.5, '#0e1a40');
+  face.addColorStop(1,   '#060d24');
+  ctx.beginPath();
+  ctx.arc(cx, cy, R - 2, 0, Math.PI * 2);
+  ctx.fillStyle = face;
+  ctx.fill();
+
+  // ── Minute track ring
+  ctx.beginPath();
+  ctx.arc(cx, cy, R - 14, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(201,168,76,0.1)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+
+  // ── Hour / minute ticks
+  for (let i = 0; i < 60; i++) {
+    const a = (i / 60) * Math.PI * 2 - Math.PI / 2;
+    const isH = i % 5 === 0;
+    const isQ = i % 15 === 0;
+    const len = isQ ? 20 : isH ? 14 : 7;
+    const w   = isQ ? 3   : isH ? 2  : 0.8;
+    const col = isH ? '#c9a84c' : 'rgba(201,168,76,0.3)';
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(a) * (R - 14 - len), cy + Math.sin(a) * (R - 14 - len));
+    ctx.lineTo(cx + Math.cos(a) * (R - 14),       cy + Math.sin(a) * (R - 14));
+    ctx.strokeStyle = col;
+    ctx.lineWidth = w;
+    ctx.lineCap = 'butt';
+    ctx.stroke();
+  }
+
+  // ── Numerals (only 12, 3, 6, 9 as larger; others as dots)
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const numR = R - 38;
+  for (let i = 1; i <= 12; i++) {
+    const a = (i / 12) * Math.PI * 2 - Math.PI / 2;
+    const x = cx + Math.cos(a) * numR;
+    const y = cy + Math.sin(a) * numR;
+    if (i % 3 === 0) {
+      ctx.font = `600 ${Math.round(R * 0.115)}px Heebo, sans-serif`;
+      ctx.fillStyle = '#e2c96a';
+    } else {
+      ctx.font = `400 ${Math.round(R * 0.088)}px Heebo, sans-serif`;
+      ctx.fillStyle = 'rgba(210,185,110,0.65)';
+    }
+    ctx.fillText(i, x, y);
+  }
+
+  // ── Brand text (top)
+  ctx.font = `300 ${Math.round(R * 0.065)}px Heebo, sans-serif`;
+  ctx.fillStyle = 'rgba(201,168,76,0.4)';
+  ctx.textAlign = 'center';
+  ctx.fillText('ישראל', cx, cy - R * 0.45);
+
+  // ── Hands
+  function hand(angleDeg, len, width, color, hasShadow, tailRatio = 0.15) {
+    const a = (angleDeg - 90) * Math.PI / 180;
+    const tail = len * tailRatio;
+    ctx.save();
+    if (hasShadow) {
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 10;
+    }
+    ctx.beginPath();
+    ctx.moveTo(cx - Math.cos(a) * tail, cy - Math.sin(a) * tail);
+    ctx.lineTo(cx + Math.cos(a) * len,  cy + Math.sin(a) * len);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Hour — tapered via trapezoid
+  const hA = (h * 30 + m * 0.5 + s / 120) * Math.PI / 180 - Math.PI / 2;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(hA + Math.PI / 2);
+  ctx.beginPath();
+  ctx.moveTo(-4, R * 0.08);
+  ctx.lineTo(4,  R * 0.08);
+  ctx.lineTo(2.5, -R * 0.48);
+  ctx.lineTo(-2.5, -R * 0.48);
+  ctx.closePath();
+  ctx.fillStyle = '#ddd0a0';
+  ctx.shadowColor = 'rgba(0,0,0,0.5)';
+  ctx.shadowBlur = 6;
+  ctx.fill();
+  ctx.restore();
+
+  // Minute — tapered
+  const mA = (m * 6 + s * 0.1) * Math.PI / 180 - Math.PI / 2;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(mA + Math.PI / 2);
+  ctx.beginPath();
+  ctx.moveTo(-3, R * 0.1);
+  ctx.lineTo(3,  R * 0.1);
+  ctx.lineTo(1.5, -R * 0.70);
+  ctx.lineTo(-1.5, -R * 0.70);
+  ctx.closePath();
+  ctx.fillStyle = '#c9a84c';
+  ctx.shadowColor = 'rgba(0,0,0,0.5)';
+  ctx.shadowBlur = 6;
+  ctx.fill();
+  ctx.restore();
+
+  // Second
+  const sA = s * 6;
+  hand(sA, R * 0.80, 1.2, '#e84040', true, 0.22);
+
+  // ── Center cap
+  ctx.beginPath();
+  ctx.arc(cx, cy, 9, 0, Math.PI * 2);
+  const capG = ctx.createRadialGradient(cx - 2, cy - 2, 0, cx, cy, 9);
+  capG.addColorStop(0, '#f0d87c');
+  capG.addColorStop(1, '#8a6010');
+  ctx.fillStyle = capG;
+  ctx.shadowColor = 'rgba(0,0,0,0.6)';
+  ctx.shadowBlur = 4;
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
+  ctx.fillStyle = '#e84040';
+  ctx.shadowBlur = 0;
+  ctx.fill();
+
+  // ── Digital time
+  const pad = n => String(n).padStart(2, '0');
+  document.getElementById('digitalTime').textContent =
+    `${pad(hFull)}:${pad(m)}:${pad(s)}`;
+
+  // ── Rolling counter
+  const tc  = getTimeSinceCreation();
+  const fmt = makeFormat(tc);
+  if (!wheelEls.length || fmt.length !== lastFormatted.length) {
+    buildCounter(fmt, makeColorMap(fmt));
+  } else {
+    updateCounter(fmt);
+  }
+}
+
+// Initialize counter structure first
+const _tc0 = getTimeSinceCreation();
+const _f0  = makeFormat(_tc0);
+buildCounter(_f0, makeColorMap(_f0));
+
+drawClock();
+setInterval(drawClock, 1000);
+</script>
+</body>
+</html>
