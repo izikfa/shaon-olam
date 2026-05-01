@@ -4,6 +4,8 @@ struct AnalogClockView: View {
     let now: Date
     let size: CGFloat
 
+    @State private var glowScale: CGFloat = 1.0
+
     private var calendar: Calendar {
         var c = Calendar(identifier: .gregorian)
         c.timeZone = TimeZone(identifier: "Asia/Jerusalem") ?? .current
@@ -54,6 +56,7 @@ struct AnalogClockView: View {
             // ── 6,000-year progress arc
             let progress = CreationTime.progressToward6000(at: now)
 
+            // Track (dim background ring)
             Circle()
                 .strokeBorder(
                     Color(red: 0.79, green: 0.66, blue: 0.30).opacity(0.12),
@@ -61,6 +64,7 @@ struct AnalogClockView: View {
                 )
                 .padding(r * 0.08)
 
+            // Filled arc
             ArcShape(progress: progress)
                 .stroke(
                     AngularGradient(
@@ -76,6 +80,44 @@ struct AnalogClockView: View {
                     style: StrokeStyle(lineWidth: r * 0.04, lineCap: .round)
                 )
                 .padding(r * 0.08)
+
+            // ── Arc tip: pulsing glow
+            let tipAngle = CGFloat(-Double.pi / 2 + progress * 2 * Double.pi)
+            let tipX = r + cos(tipAngle) * r * 0.90
+            let tipY = r + sin(tipAngle) * r * 0.90
+
+            Circle()
+                .fill(RadialGradient(
+                    colors: [
+                        Color(red: 0.96, green: 0.88, blue: 0.44).opacity(0.55),
+                        Color(red: 0.96, green: 0.88, blue: 0.44).opacity(0.0)
+                    ],
+                    center: .center,
+                    startRadius: 0,
+                    endRadius: r * 0.09
+                ))
+                .frame(width: r * 0.22 * glowScale, height: r * 0.22 * glowScale)
+                .position(x: tipX, y: tipY)
+
+            Circle()
+                .fill(Color(red: 1.0, green: 0.97, blue: 0.72))
+                .frame(width: r * 0.032, height: r * 0.032)
+                .position(x: tipX, y: tipY)
+
+            // ── Traveling spark (sweeps arc start → tip every 60s)
+            let secFrac = seconds / 60.0
+            let sparkAngle = CGFloat(-Double.pi / 2 + secFrac * progress * 2 * Double.pi)
+            let sparkX = r + cos(sparkAngle) * r * 0.90
+            let sparkY = r + sin(sparkAngle) * r * 0.90
+            let sparkOpacity = secFrac < 0.07 ? secFrac / 0.07
+                             : secFrac > 0.90 ? (1.0 - secFrac) / 0.10
+                             : 1.0
+
+            Circle()
+                .fill(Color(red: 0.96, green: 0.88, blue: 0.44).opacity(sparkOpacity * 0.9))
+                .frame(width: r * 0.05, height: r * 0.05)
+                .position(x: sparkX, y: sparkY)
+                .animation(.linear(duration: 0.9), value: seconds)
 
             // ── Ticks
             ForEach(0..<60, id: \.self) { i in
@@ -135,6 +177,11 @@ struct AnalogClockView: View {
                 .frame(width: r * 0.025, height: r * 0.025)
         }
         .frame(width: size, height: size)
+        .onAppear {
+            withAnimation(.easeInOut(duration: 1.4).repeatForever(autoreverses: true)) {
+                glowScale = 1.9
+            }
+        }
     }
 }
 
@@ -173,4 +220,9 @@ private struct ClockHand: View {
             .offset(y: -(length - length * tailRatio) / 2)
             .rotationEffect(.degrees(angle))
     }
+}
+
+#Preview {
+    AnalogClockView(now: Date(), size: 180)
+        .background(Color.black)
 }
