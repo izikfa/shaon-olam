@@ -221,8 +221,3 @@ private struct ClockHand: View {
             .rotationEffect(.degrees(angle))
     }
 }
-
-#Preview {
-    AnalogClockView(now: Date(), size: 180)
-        .background(Color.black)
-}
