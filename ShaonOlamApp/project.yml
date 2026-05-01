@@ -1,0 +1,77 @@
+name: ShaonOlam
+options:
+  bundleIdPrefix: com.izikfa.shaonolam
+  deploymentTarget:
+    watchOS: "10.0"
+  developmentLanguage: he
+  createIntermediateGroups: true
+  groupSortPosition: top
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+
+targets:
+  ShaonOlam Watch App:
+    type: application
+    platform: watchOS
+    deploymentTarget: "10.0"
+    sources:
+      - path: Sources/Shared
+      - path: Sources/WatchApp
+    info:
+      path: Generated/Info-Watch.plist
+      properties:
+        WKApplication: true
+        WKWatchOnly: true
+        CFBundleDisplayName: "שעון בריאת העולם"
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.izikfa.shaonolam.watchkitapp
+        PRODUCT_NAME: "ShaonOlam"
+        TARGETED_DEVICE_FAMILY: 4
+        ENABLE_PREVIEWS: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        WATCHOS_DEPLOYMENT_TARGET: "10.0"
+        SUPPORTED_PLATFORMS: "watchsimulator watchos"
+        SDKROOT: watchos
+        SUPPORTS_MACCATALYST: NO
+        INFOPLIST_KEY_CFBundleDisplayName: "שעון בריאת העולם"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown"
+    dependencies:
+      - target: ShaonOlamWidget
+        embed: true
+        codeSign: true
+
+  ShaonOlamWidget:
+    type: app-extension
+    platform: watchOS
+    deploymentTarget: "10.0"
+    sources:
+      - path: Sources/Shared
+      - path: Sources/Widget
+    info:
+      path: Generated/Info-Widget.plist
+      properties:
+        CFBundleDisplayName: "שעון בריאת העולם"
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.izikfa.shaonolam.watchkitapp.widget
+        PRODUCT_NAME: ShaonOlamWidget
+        TARGETED_DEVICE_FAMILY: 4
+        WATCHOS_DEPLOYMENT_TARGET: "10.0"
+        SUPPORTED_PLATFORMS: "watchsimulator watchos"
+        SDKROOT: watchos
+        SUPPORTS_MACCATALYST: NO
+        SKIP_INSTALL: YES

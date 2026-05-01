@@ -1,0 +1,467 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		087E035B9DB3A79261F51B1D /* AnalogClockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A25F8F227638DC1A0359378 /* AnalogClockView.swift */; };
+		0AFAF0DD83A8B18063DC0C7B /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2C0F848182C9E5FEF1FC3D3 /* ContentView.swift */; };
+		17D57B6A217B2F3DFE454713 /* ShaonOlamWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 8384E08FB593A7DE0DFC133B /* ShaonOlamWidget.appex */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		4A27D98F43AE69996130B5A9 /* TimeCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AAE22D5D162FB660381DBD7 /* TimeCalculator.swift */; };
+		586C687DE585EFBDF9683ABE /* HoursCounterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B22E955456260D08871AEB0 /* HoursCounterView.swift */; };
+		6937D426D61C5D5D48B33C5B /* ShaonOlamApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1F3E899159F34D71E0C1264 /* ShaonOlamApp.swift */; };
+		88B6C5C4BB26153B7D647DDE /* Provider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B62003F7229EDB48EB458D65 /* Provider.swift */; };
+		A9D8096D9C6C785186CC6698 /* TimeCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AAE22D5D162FB660381DBD7 /* TimeCalculator.swift */; };
+		B15E31378825A8851587DFDB /* ShaonOlamWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 536F4B6A3D041F560A04208A /* ShaonOlamWidget.swift */; };
+		E78EF7574B971AF5DEA5E0B4 /* ShaonOlamWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD0B2B089016A10AC3F2C379 /* ShaonOlamWidgetBundle.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		12BA8C53B1D1D47ECD09C316 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A58FD828D601886234614AAB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0D59C239503B782B3339C3CE;
+			remoteInfo = ShaonOlamWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		DB83DDD01C7F74923F042165 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				17D57B6A217B2F3DFE454713 /* ShaonOlamWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0A7C7E1FB682A0B4A7C5F314 /* ShaonOlam Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "ShaonOlam Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		1A25F8F227638DC1A0359378 /* AnalogClockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalogClockView.swift; sourceTree = "<group>"; };
+		4AAE22D5D162FB660381DBD7 /* TimeCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeCalculator.swift; sourceTree = "<group>"; };
+		536F4B6A3D041F560A04208A /* ShaonOlamWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShaonOlamWidget.swift; sourceTree = "<group>"; };
+		5B22E955456260D08871AEB0 /* HoursCounterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HoursCounterView.swift; sourceTree = "<group>"; };
+		8384E08FB593A7DE0DFC133B /* ShaonOlamWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ShaonOlamWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		AD0B2B089016A10AC3F2C379 /* ShaonOlamWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShaonOlamWidgetBundle.swift; sourceTree = "<group>"; };
+		B62003F7229EDB48EB458D65 /* Provider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Provider.swift; sourceTree = "<group>"; };
+		C1F3E899159F34D71E0C1264 /* ShaonOlamApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShaonOlamApp.swift; sourceTree = "<group>"; };
+		E2C0F848182C9E5FEF1FC3D3 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		257E2A9237C46F7DC9330ACF /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				4AAE22D5D162FB660381DBD7 /* TimeCalculator.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		330F04DAD00786DB6FACEFCC = {
+			isa = PBXGroup;
+			children = (
+				DE4167B4A6D4DD6BC3F3EFBF /* Sources */,
+				777130AE8966CDE5423E4F4F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		777130AE8966CDE5423E4F4F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				0A7C7E1FB682A0B4A7C5F314 /* ShaonOlam Watch App.app */,
+				8384E08FB593A7DE0DFC133B /* ShaonOlamWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8080FC9B2C1159DDB2A8D26F /* WatchApp */ = {
+			isa = PBXGroup;
+			children = (
+				1A25F8F227638DC1A0359378 /* AnalogClockView.swift */,
+				E2C0F848182C9E5FEF1FC3D3 /* ContentView.swift */,
+				5B22E955456260D08871AEB0 /* HoursCounterView.swift */,
+				C1F3E899159F34D71E0C1264 /* ShaonOlamApp.swift */,
+			);
+			path = WatchApp;
+			sourceTree = "<group>";
+		};
+		DE4167B4A6D4DD6BC3F3EFBF /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				257E2A9237C46F7DC9330ACF /* Shared */,
+				8080FC9B2C1159DDB2A8D26F /* WatchApp */,
+				E9EACFC6457E56B6D58C97CE /* Widget */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		E9EACFC6457E56B6D58C97CE /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				B62003F7229EDB48EB458D65 /* Provider.swift */,
+				536F4B6A3D041F560A04208A /* ShaonOlamWidget.swift */,
+				AD0B2B089016A10AC3F2C379 /* ShaonOlamWidgetBundle.swift */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0D59C239503B782B3339C3CE /* ShaonOlamWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A9B749CDF982845B360E55AE /* Build configuration list for PBXNativeTarget "ShaonOlamWidget" */;
+			buildPhases = (
+				C23350D60DD17A51F33C192F /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ShaonOlamWidget;
+			packageProductDependencies = (
+			);
+			productName = ShaonOlamWidget;
+			productReference = 8384E08FB593A7DE0DFC133B /* ShaonOlamWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		F02D27A5ABAB41D087608FF5 /* ShaonOlam Watch App */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 454CB1B033FD738A1F5FDDD1 /* Build configuration list for PBXNativeTarget "ShaonOlam Watch App" */;
+			buildPhases = (
+				D91734CEB82975A8E0236E1A /* Sources */,
+				DB83DDD01C7F74923F042165 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				295819D016A753D7D9D3624F /* PBXTargetDependency */,
+			);
+			name = "ShaonOlam Watch App";
+			packageProductDependencies = (
+			);
+			productName = "ShaonOlam Watch App";
+			productReference = 0A7C7E1FB682A0B4A7C5F314 /* ShaonOlam Watch App.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A58FD828D601886234614AAB /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					0D59C239503B782B3339C3CE = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					F02D27A5ABAB41D087608FF5 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 244804394BE971C0199D87F4 /* Build configuration list for PBXProject "ShaonOlam" */;
+			developmentRegion = he;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				he,
+			);
+			mainGroup = 330F04DAD00786DB6FACEFCC;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 777130AE8966CDE5423E4F4F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F02D27A5ABAB41D087608FF5 /* ShaonOlam Watch App */,
+				0D59C239503B782B3339C3CE /* ShaonOlamWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C23350D60DD17A51F33C192F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				88B6C5C4BB26153B7D647DDE /* Provider.swift in Sources */,
+				B15E31378825A8851587DFDB /* ShaonOlamWidget.swift in Sources */,
+				E78EF7574B971AF5DEA5E0B4 /* ShaonOlamWidgetBundle.swift in Sources */,
+				A9D8096D9C6C785186CC6698 /* TimeCalculator.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D91734CEB82975A8E0236E1A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				087E035B9DB3A79261F51B1D /* AnalogClockView.swift in Sources */,
+				0AFAF0DD83A8B18063DC0C7B /* ContentView.swift in Sources */,
+				586C687DE585EFBDF9683ABE /* HoursCounterView.swift in Sources */,
+				6937D426D61C5D5D48B33C5B /* ShaonOlamApp.swift in Sources */,
+				4A27D98F43AE69996130B5A9 /* TimeCalculator.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		295819D016A753D7D9D3624F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0D59C239503B782B3339C3CE /* ShaonOlamWidget */;
+			targetProxy = 12BA8C53B1D1D47ECD09C316 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		2A38BBFA6FFD37C448AA8FC1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = "Generated/Info-Watch.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "שעון בריאת העולם";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				PRODUCT_BUNDLE_IDENTIFIER = com.izikfa.shaonolam.watchkitapp;
+				PRODUCT_NAME = ShaonOlam;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchsimulator watchos";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		6D7E8F70515D9866A03FE46A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ENABLE_PREVIEWS = YES;
+				INFOPLIST_FILE = "Generated/Info-Watch.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "שעון בריאת העולם";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				PRODUCT_BUNDLE_IDENTIFIER = com.izikfa.shaonolam.watchkitapp;
+				PRODUCT_NAME = ShaonOlam;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchsimulator watchos";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		8FB8CD574F4925DAD7E945DC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = "Generated/Info-Widget.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.izikfa.shaonolam.watchkitapp.widget;
+				PRODUCT_NAME = ShaonOlamWidget;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchsimulator watchos";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		C1AAF460289126AAC1998976 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		D23E086ABFA489A1E089CAEE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		EED2CC3A975F6FF4A4DB26D2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = "Generated/Info-Widget.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.izikfa.shaonolam.watchkitapp.widget;
+				PRODUCT_NAME = ShaonOlamWidget;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchsimulator watchos";
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		244804394BE971C0199D87F4 /* Build configuration list for PBXProject "ShaonOlam" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D23E086ABFA489A1E089CAEE /* Debug */,
+				C1AAF460289126AAC1998976 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		454CB1B033FD738A1F5FDDD1 /* Build configuration list for PBXNativeTarget "ShaonOlam Watch App" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2A38BBFA6FFD37C448AA8FC1 /* Debug */,
+				6D7E8F70515D9866A03FE46A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A9B749CDF982845B360E55AE /* Build configuration list for PBXNativeTarget "ShaonOlamWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EED2CC3A975F6FF4A4DB26D2 /* Debug */,
+				8FB8CD574F4925DAD7E945DC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A58FD828D601886234614AAB /* Project object */;
+}
